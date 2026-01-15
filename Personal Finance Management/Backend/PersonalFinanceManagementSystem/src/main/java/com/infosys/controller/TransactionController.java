@@ -16,34 +16,33 @@ import com.infosys.entity.Transaction;
 import com.infosys.service.TransactionService;
 
 @RestController
-@CrossOrigin(origins= {"*"})
+@CrossOrigin(origins = { "*" })
 public class TransactionController {
-	
-	@Autowired 
+
+	@Autowired
 	TransactionService tranService;
+
 	@PostMapping("/home/transaction/add")
-	public ResponseEntity<String> addTransaction(@RequestBody Transaction transaction){
+	public ResponseEntity<String> addTransaction(@RequestBody Transaction transaction) {
 		try {
 			tranService.addTransaction(transaction);
-			return new ResponseEntity<>("New Transaction added Successfully",HttpStatus.OK);
-		}
-		catch(Exception e) {
-			return new ResponseEntity<>("Failed to add Transaction",HttpStatus.INTERNAL_SERVER_ERROR);
+			return new ResponseEntity<>("New Transaction added Successfully", HttpStatus.OK);
+		} catch (Exception e) {
+			return new ResponseEntity<>("Failed to add Transaction", HttpStatus.INTERNAL_SERVER_ERROR);
 		}
 	}
-	
+
 	@GetMapping("/home/transaction")
-	public ResponseEntity<List<Transaction>> showUserTransaction(@RequestParam String username){
-		List<Transaction> transactions=tranService.showUserTransaction(username);
+	public ResponseEntity<List<Transaction>> showUserTransaction(@RequestParam String username) {
+		List<Transaction> transactions = tranService.showUserTransaction(username);
 		try {
-		if(transactions.isEmpty()) {
-			return new ResponseEntity<>(HttpStatus.NO_CONTENT);
-		}
-		return new ResponseEntity<>(transactions,HttpStatus.OK);
-		}
-		catch(Exception e) {
+			if (transactions.isEmpty()) {
+				return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+			}
+			return new ResponseEntity<>(transactions, HttpStatus.OK);
+		} catch (Exception e) {
 			return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
 		}
 	}
-	
+
 }

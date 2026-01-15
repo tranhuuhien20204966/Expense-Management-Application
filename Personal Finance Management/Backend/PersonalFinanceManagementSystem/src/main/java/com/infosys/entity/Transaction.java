@@ -9,41 +9,15 @@ import jakarta.persistence.Id;
 public class Transaction {
 
 	@Id
-	@GeneratedValue(strategy=GenerationType.IDENTITY)
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	public int id;
-	public String goal;
 	public String accountNumber;
 	public String username;
 	public String transactionType;
 	public String creditOrDebit;
 	public String date;
 	public int amount;
-	
-	
-	// Public Default Constructor
-	
-	public Transaction() {
-		super();
-	}
 
-	// Public Parameterized Constructor
-	
-	public Transaction(int id, String goal, String accountNumber, String username,
-			String transactionType,String creditOrDebit, String date, int amount) {
-		super();
-		this.id = id;
-		this.goal = goal;
-		this.accountNumber = accountNumber;
-		this.username = username;
-		this.transactionType = transactionType;
-		this.creditOrDebit=creditOrDebit;
-		this.date = date;
-		this.amount = amount;
-	}
-
-	
-	// Setters and Getters
-	
 	public int getId() {
 		return id;
 	}
@@ -52,21 +26,11 @@ public class Transaction {
 		this.id = id;
 	}
 
-	public String getGoal() {
-		return goal;
-	}
-
-	public void setGoal(String goal) {
-		this.goal = goal;
-	}
-
-	
-
 	public String getAccountNumber() {
 		return accountNumber;
 	}
 
-	public void setAccountName(String accountNumber) {
+	public void setAccountNumber(String accountNumber) {
 		this.accountNumber = accountNumber;
 	}
 
@@ -85,11 +49,13 @@ public class Transaction {
 	public void setTransactionType(String transactionType) {
 		this.transactionType = transactionType;
 	}
+
 	public String getCreditOrDebit() {
 		return creditOrDebit;
 	}
+
 	public void setCreditOrDebit(String creditOrDebit) {
-		this.creditOrDebit=creditOrDebit;
+		this.creditOrDebit = creditOrDebit;
 	}
 
 	public String getDate() {
@@ -107,22 +73,12 @@ public class Transaction {
 	public void setAmount(int amount) {
 		this.amount = amount;
 	}
-	
-	// toString methods
 
 	@Override
 	public String toString() {
-		return "Transaction [id=" + id + ", goal=" + goal + ", accountNumber="
-				+ accountNumber + ", username=" + username + ", transactionType=" + transactionType + ", creditOrDebit="
-				+ creditOrDebit + ", date=" + date + ", amount=" + amount + "]";
+		return "Transaction [id=" + id + ", accountNumber=" + accountNumber + ", username=" + username
+				+ ", transactionType=" + transactionType + ", creditOrDebit=" + creditOrDebit + ", date=" + date
+				+ ", amount=" + amount + "]";
 	}
 
-	
-	
-	
-	
-	
-	
-	
-	
 }

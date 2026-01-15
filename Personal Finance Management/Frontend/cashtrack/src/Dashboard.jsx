@@ -104,7 +104,7 @@ const Dashboard = () => {
       <div className='balance-board'>
         <h1>Total Balance</h1>
         <h3>&#129297;</h3>
-        <p>₹{totalBalance}</p>
+        <p>{totalBalance}đ</p>
       </div>
       <div className='expense-board'>
         <h1 >Expense Breakdown</h1>
@@ -135,7 +135,7 @@ const Dashboard = () => {
                 <li key={index}>
                   <div className="col1">
                     <strong>{bill.billName}</strong>
-                    <span>₹{bill.billAmount}</span>
+                    <span>{bill.billAmount}đ</span>
                   </div>
                   <p>{new Date(bill.billDate).toDateString()}</p>
                 </li>
@@ -157,7 +157,7 @@ const Dashboard = () => {
 
                 <strong>{transaction.goal}</strong>
                 <p>
-                  ₹{transaction.amount}
+                  {transaction.amount}đ
                 </p>
               </li>
             ))}

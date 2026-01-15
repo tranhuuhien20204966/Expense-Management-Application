@@ -148,7 +148,7 @@ const Balance = () => {
                                 <p className="card-holder">Card Holder: {account.cardHolder}</p>
                                 <p className="card-expiry">Expiry: {account.expiryDate}</p>
                                 <p className="card-cvv">CVV: {account.cvv}</p>
-                                <p className="card-amount">Amount: ₹{account.amount}</p>
+                                <p className="card-amount">Amount: {account.amount}đ</p>
                             </div>
                         ))
                     ) : (
@@ -156,7 +156,7 @@ const Balance = () => {
                     )}
                 </div>
                 <div className="total-amount">
-                    <h1>Total Amount: ₹{totalAmount}</h1>
+                    <h1>Total Amount: {totalAmount}đ</h1>
                 </div>
             </div>
         </div>
