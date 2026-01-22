@@ -115,7 +115,11 @@ const Transaction = () => {
     <React.Fragment>
       <div className="transaction-container">
         <h1>Transaction Table</h1>
-
+        <div className="wrapper">
+          <button onClick={toggleOverlay} className="control-btn">
+            {isFormVisible ? 'Cancel' : 'Add Transaction'}
+          </button>
+        </div>
         {isFormVisible && (
           <div className="overlay">
             <div className="overlay-content">
@@ -209,7 +213,7 @@ const Transaction = () => {
                   <td>{transaction.accountNumber}</td>
                   <td>{transaction.transactionType}</td>
                   <td className={`${transaction.creditOrDebit === 'debit' ? 'money-spent' : 'money-received'}`}>
-                    {transaction.amount}
+                    {transaction.amount}đ
                   </td>
                 </tr>
               ))
@@ -231,9 +235,7 @@ const Transaction = () => {
             </button>
           </div>
 
-          <button onClick={toggleOverlay} className='control-btn'>
-            {isFormVisible ? 'Cancel' : 'Add Transaction'}
-          </button>
+
         </div>
         {successMessage && <p className="success">{successMessage}</p>}
         {error && <p className="error">{error}</p>}

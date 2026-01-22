@@ -19,7 +19,7 @@
   border-collapse: collapse;
   margin: 20px 0;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  background-color: #ffffff;
+  background-color: #f3f4f6;
 }
 
 .bill-container table th,
@@ -42,6 +42,8 @@
 .bill-container table td {
   border-bottom: 1px solid #e0e0e0;
   color: #555555;
+
+
 }
 
 .bill-container table tr:nth-child(even) {
@@ -94,13 +96,15 @@
 }
 
 .bill-container button {
-  height: 40px;
-  padding: 10px;
-  font-size: 16px;
-  font-weight: 600;
-  color: white;
+  padding: 10px 40px;
   background-color: #007bff;
+  color: white;
   border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-family: "Poppins", sans-serif;
+  transition: background-color 0.3s ease;
   border-radius: 15px;
 }
 

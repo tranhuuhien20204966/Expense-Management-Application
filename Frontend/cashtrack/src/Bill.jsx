@@ -32,6 +32,17 @@ const Bill = ({ onNotificationAdded, onClearNotifications }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const billDate = new Date(billDetails.billDate);
+
+    if (billDate <= today) {
+      setError('Bill date must be after today.');
+      return;
+    }
+
     try {
       const notifyDate = new Date(billDetails.billNotify);
       const formattedNotifyTime = notifyDate.toISOString().slice(0, 19); // "yyyy-MM-dd'T'HH:mm:ss"
@@ -45,6 +56,13 @@ const Bill = ({ onNotificationAdded, onClearNotifications }) => {
       if (response.status === 200) {
         setSuccessMsg('Bill Added Successfully');
         setFormVisible(false);
+        setBillDetails({
+          billName: '',
+          billDescription: '',
+          billNotify: '',
+          billDate: '',
+          billAmount: '',
+        });
         const billResponse = await axios.get(
           `http://localhost:8080/home/bill?username=${username}`
         );
@@ -113,6 +131,11 @@ const Bill = ({ onNotificationAdded, onClearNotifications }) => {
     <React.Fragment>
       <div className="bill-container">
         <h1>Upcoming Bills</h1>
+        <button
+          onClick={toggleOverlay}
+        >
+          Add Bill
+        </button>
         {isFormVisible && (
           <div className="overlay">
             <div className="overlay-content">
@@ -209,11 +232,7 @@ const Bill = ({ onNotificationAdded, onClearNotifications }) => {
               Next
             </button>
           </div>
-          <button
-            onClick={toggleOverlay}
-          >
-            Add Bill
-          </button>
+
         </div>
         {error && <p className="error">{error}</p>}
         {successMsg && <p className="success">{successMsg}</p>}

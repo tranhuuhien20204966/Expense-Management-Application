@@ -11,6 +11,7 @@ public class Transaction {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	public int id;
+	public String goal;
 	public String accountNumber;
 	public String username;
 	public String transactionType;
